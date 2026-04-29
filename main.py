@@ -28,6 +28,16 @@ if __name__ == "__main__":
         print("API Key loaded successfully")
     else:
         print("API Key not found")
+
+    llm = ChatOpenAI(
+	model=os.getenv("OPENAI_API_MODEL", "gemma4:26b"),
+	base_url=os.getenv("OPENAI_API_BASE", "http://203.71.78.31:8000/v1"),
+	api_key=os.getenv("OPENAI_API_KEY", "sk-12345678"),
+	temperature=0.7,
+)
+
+response=llm.invoke("Hello, how are you?")
+print(response.content)
     
 
 
