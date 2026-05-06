@@ -1,10 +1,9 @@
 import os
-os.getenv("OPENAI_API_KEY")
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 load_dotenv()
-os.getenv("OPENAI_API_KEY")
-print(os.getenv("OPENAI_API_KEY"))
+load_dotenv(".env")
+print("LLM API Key:",os.getenv("OPENAI_API_KEY"))
 #llm model
 llm = ChatOpenAI(
 	model=os.getenv("OPENAI_API_MODEL", "gemma4:26b"),
@@ -36,19 +35,12 @@ if __name__ == "__main__":
 	temperature=0.7,
 )
 
-response=llm.invoke("Hello, how are you?")
-print(response.content)
-    
-
-
-
-
-
-
-
-
-
-
+while True:
+    user_input=input("You: ")
+    if user_input=="\n" or user_input==" ":continue
+    if user_input=="GET OUT":break
+    response=llm.invoke(user_input)
+    print("AI:",response.content)
 
 
 
