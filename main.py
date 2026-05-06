@@ -1,5 +1,6 @@
 import os
 from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, AIMessage
 from dotenv import load_dotenv
 load_dotenv()
 load_dotenv(".env")
@@ -35,14 +36,24 @@ if __name__ == "__main__":
 	temperature=0.7,
 )
 
+chat_history =[]
 while True:
     user_input=input("You: ")
     if user_input=="\n" or user_input==" ":continue
     if user_input=="GET OUT":break
-    response=llm.invoke(user_input)
-    print("AI:",response.content)
+    chat_history.append(HumanMessage(content=user_input))
+    ai_message = ""
+    for chunk in llm.stream(chat_history):
+        print(chunk.content,end="",flush=True)
+        ai_message += chunk.content
+    print("\n\n")
+    chat_history.append(AIMessage(content=ai_message))
+    chat_history = chat_history[-20:]
 
-
+#show chat history
+#print("\nChat History:")
+#for message in chat_history:
+#   print(f"{message.type}: {message.content}")
 
 if __name__ == "__main__":
     main()
