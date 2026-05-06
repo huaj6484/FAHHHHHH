@@ -38,22 +38,33 @@ if __name__ == "__main__":
 
 chat_history =[]
 while True:
-    user_input=input("You: ")
-    if user_input=="\n" or user_input==" ":continue
-    if user_input=="GET OUT":break
-    chat_history.append(HumanMessage(content=user_input))
+    user_input=input("You: ").strip()
+
+    if not user_input:
+        continue
+
+    if user_input.lower()=="quit":
+        print("88")
+        break
+
+    user_msg = HumanMessage(content=user_input)
+
+    context_messages = [*chat_history, user_msg]
+
     ai_message = ""
-    for chunk in llm.stream(chat_history):
+    for chunk in llm.stream(context_messages):
         print(chunk.content,end="",flush=True)
         ai_message += chunk.content
-    print("\n\n")
-    chat_history.append(AIMessage(content=ai_message))
-    chat_history = chat_history[-20:]
+    print("\n")
+    
+    ai_message = AIMessage(content=ai_message)
+    chat_history.append(user_msg)
+    chat_history.append(ai_message)
 
 #show chat history
 #print("\nChat History:")
 #for message in chat_history:
-#   print(f"{message.type}: {message.content}")
+#print(f"{message.type}: {message.content}")
 
 if __name__ == "__main__":
     main()
